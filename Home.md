@@ -12,4 +12,6 @@ https://github.com/kserve/kserve/blob/master/config/runtimes/kserve-torchserve.y
 
 4. maxBatchDelay in config.properties is a mandatory parameter while starting torchserve models. Without this there will be a Java error.
 
-5. Make sure anonymous access is supported for the Azure container storage that hosts the mar file for torchserve. 
+5. Make sure anonymous access is supported for the Azure container storage that hosts the mar file for torchserve.
+
+6. Torchserve normally serves the model inference on port 8080. However kserve which is the envelope over torchserve also serves on 8080. So to avoid conflict change the inference port number and management port number in config.properties to 8085.
